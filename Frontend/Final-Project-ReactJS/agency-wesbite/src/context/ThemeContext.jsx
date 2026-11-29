@@ -1,0 +1,1 @@
+// this comp includes logic related to theme switchin between ligh and dark
