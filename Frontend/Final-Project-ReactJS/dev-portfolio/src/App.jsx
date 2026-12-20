@@ -9,44 +9,34 @@ import Projects from "./pages/Projects";
 import Services from "./pages/Services";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
-
 import { ThemeProvider } from "./context/ThemeContext";
 
 function App() {
-    return (
-        <ThemeProvider>
+  return (
+    <ThemeProvider>
+      <BrowserRouter>
+        <Navbar />
 
-            <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
 
-                <Navbar />
+          <Route path="/about" element={<About />} />
 
-                <Routes>
+          <Route path="/projects" element={<Projects />} />
 
-                    <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
 
-                    <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
 
-                    <Route path="/projects" element={<Projects />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
 
-                    <Route path="/services" element={<Services />} />
-
-                    <Route path="/contact" element={<Contact />} />
-
-                    <Route path="*" element={<NotFound />} />
-
-                </Routes>
-
-                <Footer />
-
-            </BrowserRouter>
-
-        </ThemeProvider>
-    );
+        <Footer />
+      </BrowserRouter>
+    </ThemeProvider>
+  );
 }
 
 export default App;
 
 /* --------------------- */
-
-
-
